@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitfy - Painel Admin</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            margin: 15px 0;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        h1 {
+            margin: 0 0 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #e5e7eb;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #10b981;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Fitfy Admin</h2>
+        <a href="#">Dashboard</a>
+        <a href="#">Cliques</a>
+        <a href="#">Pratos</a>
+        <a href="#">Objetivos</a>
+    </div>
+
+    <div class="content">
+        <h1>Registro de Cliques</h1>
+
+        <button onclick="carregarCliques()">Atualizar</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Prato</th>
+                    <th>Restaurante</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-cliques">
+                <tr><td colspan="4">Clique em "Atualizar"</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function carregarCliques() {
+            const resposta = await fetch("/admin/clicks");
+            const dados = await resposta.json();
+
+            const tabela = document.getElementById("tabela-cliques");
+            tabela.innerHTML = "";
+
+            if (dados.length === 0) {
+                tabela.innerHTML = "<tr><td colspan='4'>Nenhum clique registrado.</td></tr>";
+                return;
+            }
+
+            dados.forEach(c => {
+                tabela.innerHTML += `
+                    <tr>
+                        <td>${c.id}</td>
+                        <td>${c.dish_name}</td>
+                        <td>${c.restaurant}</td>
+                        <td>${c.created_at}</td>
+                    </tr>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>
